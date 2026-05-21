@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  clusterIP: None      # <-- c'est ÇA qui rend le Service "headless"
+  selector: { app: postgres }
+  ports: [{ port: 5432 }]

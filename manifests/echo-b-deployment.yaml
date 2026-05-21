@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: echo-b }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: echo-b } }
+  template:
+    metadata: { labels: { app: echo-b } }
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-text=Je suis le service B", "-listen=:5679"]
+          ports: [{ containerPort: 5679 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: echo-b }
+spec:
+  selector: { app: echo-b }
+  ports: [{ port: 80, targetPort: 5679 }]

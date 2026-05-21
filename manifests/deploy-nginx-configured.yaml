@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-configured
+spec:
+  selector:
+    matchLabels:
+      app: nginx-configured
+  template:
+    metadata:
+      labels:
+        app: nginx-configured
+    spec:
+      containers:
+        - name: nginx-configured
+          image: nginx:1.27-alpine
+          ports:
+          - containerPort: 80
+          volumeMounts:
+            - name: site-config
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: site-config
+          configMap:
+            name: nginx-site
+

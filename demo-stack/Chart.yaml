@@ -1,0 +1,6 @@
+apiVersion: v2
+name: demo-stack
+description: "Mon premier chart whoami"
+type: application
+version: 0.1.0           # version DU CHART
+appVersion: "v1.10"      # version DE L'APP

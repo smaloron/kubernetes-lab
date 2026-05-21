@@ -1,0 +1,12 @@
+token
+K10f3c29cc73123e3f3a8cd02aabdb310be5843cf35a3af1066631e29329492fd06::server:359875faa65c03d162c3fc962c6e081f
+
+Name                    State             IPv4             Image
+k3s-agent1              Running           192.168.2.14     Ubuntu 22.04 LTS
+k3s-agent2              Running           192.168.2.15     Ubuntu 22.04 LTS
+k3s-server              Running           192.168.2.13     Ubuntu 22.04 LTS
+                                          10.42.0.0
+                                          10.42.0.1
+
+
+curl -sfL https://get.k3s.io | K3S_URL=https://192.168.2.13:6443 K3S_TOKEN=K10f3c29cc73123e3f3a8cd02aabdb310be5843cf35a3af1066631e29329492fd06::server:359875faa65c03d162c3fc962c6e081f sh -

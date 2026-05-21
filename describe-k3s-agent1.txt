@@ -1,0 +1,86 @@
+Name:               k3s-agent1
+Roles:              <none>
+Labels:             beta.kubernetes.io/arch=arm64
+                    beta.kubernetes.io/instance-type=k3s
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=arm64
+                    kubernetes.io/hostname=k3s-agent1
+                    kubernetes.io/os=linux
+                    node.kubernetes.io/instance-type=k3s
+Annotations:        alpha.kubernetes.io/provided-node-ip: 192.168.2.14,fd65:6b21:8746:7787:5054:ff:fe76:bb6d
+                    flannel.alpha.coreos.com/backend-data: {"VNI":1,"VtepMAC":"16:e9:48:77:20:be"}
+                    flannel.alpha.coreos.com/backend-type: vxlan
+                    flannel.alpha.coreos.com/kube-subnet-manager: true
+                    flannel.alpha.coreos.com/public-ip: 192.168.2.14
+                    k3s.io/hostname: k3s-agent1
+                    k3s.io/internal-ip: 192.168.2.14,fd65:6b21:8746:7787:5054:ff:fe76:bb6d
+                    k3s.io/node-args: ["agent"]
+                    k3s.io/node-config-hash: XTYERG6MDXPROYVAC3PLROLYB5CO4Z7TN3EMEH7ZYHVAYD3ON3AA====
+                    k3s.io/node-env: {"K3S_TOKEN":"********","K3S_URL":"https://192.168.2.13:6443"}
+                    node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Mon, 18 May 2026 09:48:04 +0200
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  k3s-agent1
+  AcquireTime:     <unset>
+  RenewTime:       Mon, 18 May 2026 12:13:26 +0200
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Mon, 18 May 2026 12:12:08 +0200   Mon, 18 May 2026 09:48:04 +0200   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Mon, 18 May 2026 12:12:08 +0200   Mon, 18 May 2026 09:48:04 +0200   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Mon, 18 May 2026 12:12:08 +0200   Mon, 18 May 2026 09:48:04 +0200   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Mon, 18 May 2026 12:12:08 +0200   Mon, 18 May 2026 09:48:04 +0200   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  192.168.2.14
+  InternalIP:  fd65:6b21:8746:7787:5054:ff:fe76:bb6d
+  Hostname:    k3s-agent1
+Capacity:
+  cpu:                2
+  ephemeral-storage:  9982728Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             2013484Ki
+  pods:               110
+Allocatable:
+  cpu:                2
+  ephemeral-storage:  9711197791
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  hugepages-32Mi:     0
+  hugepages-64Ki:     0
+  memory:             2013484Ki
+  pods:               110
+System Info:
+  Machine ID:                 27aa4457a347474b8f6fc882e77817bf
+  System UUID:                27aa4457a347474b8f6fc882e77817bf
+  Boot ID:                    2f66e0f3-2558-4588-ade9-a9f920415fe5
+  Kernel Version:             5.15.0-173-generic
+  OS Image:                   Ubuntu 22.04.5 LTS
+  Operating System:           linux
+  Architecture:               arm64
+  Container Runtime Version:  containerd://2.2.3-k3s1
+  Kubelet Version:            v1.35.4+k3s1
+  Kube-Proxy Version:         
+PodCIDR:                      10.42.1.0/24
+PodCIDRs:                     10.42.1.0/24
+ProviderID:                   k3s://k3s-agent1
+Non-terminated Pods:          (0 in total)
+  Namespace                   Name    CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----    ------------  ----------  ---------------  -------------  ---
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests  Limits
+  --------           --------  ------
+  cpu                0 (0%)    0 (0%)
+  memory             0 (0%)    0 (0%)
+  ephemeral-storage  0 (0%)    0 (0%)
+  hugepages-1Gi      0 (0%)    0 (0%)
+  hugepages-2Mi      0 (0%)    0 (0%)
+  hugepages-32Mi     0 (0%)    0 (0%)
+  hugepages-64Ki     0 (0%)    0 (0%)
+Events:              <none>

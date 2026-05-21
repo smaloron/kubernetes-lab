@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata: { name: pi }
+spec:
+  completions: 1
+  backoffLimit: 3
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pi
+          image: perl:5.38
+          command: ["perl", "-Mbignum=bpi", "-wle", "print bpi(500)"]

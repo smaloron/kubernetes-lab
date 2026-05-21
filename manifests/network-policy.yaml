@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: db }
+spec:
+  replicas: 1
+  selector: { matchLabels: { role: db } }
+  template:
+    metadata: { labels: { role: db } }
+    spec:
+      containers:
+        - name: db
+          image: traefik/whoami:v1.10
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db }
+spec:
+  selector: { role: db }
+  ports: [{ port: 80 }]
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api }
+spec:
+  replicas: 1
+  selector: { matchLabels: { role: api } }
+  template:
+    metadata: { labels: { role: api } }
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:latest
+          command: ["sleep", "infinity"]
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: stranger }
+spec:
+  replicas: 1
+  selector: { matchLabels: { role: stranger } }
+  template:
+    metadata: { labels: { role: stranger } }
+    spec:
+      containers:
+        - name: curl
+          image: curlimages/curl:latest
+          command: ["sleep", "infinity"]
+
+---
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-allow-api-only
+  namespace: training
+spec:
+  podSelector:
+    matchLabels: { role: db }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { role: api }
+      ports:
+        - protocol: TCP
+          port: 80

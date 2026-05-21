@@ -1,0 +1,9 @@
+replicaCount: 2
+image:
+  repository: traefik/whoami
+  tag: v1.10
+  pullPolicy: IfNotPresent
+message: "version par défaut"
+service:
+  type: ClusterIP
+  port: 80

@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: echo-c }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: echo-c } }
+  template:
+    metadata: { labels: { app: echo-c } }
+    spec:
+      containers:
+        - name: echo
+          image: hashicorp/http-echo:1.0
+          args: ["-text=Je suis le service C", "-listen=:5680"]
+          ports: [{ containerPort: 5680 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: echo-c }
+spec:
+  selector: { app: echo-c }
+  ports: [{ port: 80, targetPort: 5680 }]
